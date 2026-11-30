@@ -231,6 +231,7 @@ A117,2020-03-30,1107,horario frecuencia,Transcaribe operará en confinamiento ob
 A117,2018-11-27,1035,paraderos nueva_ruta frecuencia festivo tarifa,Mañana se inician recorridos pedagógicos de la nueva ruta de Transcaribe X102 Portal – Bosque – Centro
 A118,2025-10-27,7316,paraderos nueva_ruta horario,“Esta nueva ruta nos cambia la vida al cien”: Ciudadela de la Paz ya cuenta con cobertura de TransCaribe
 A118,2025-10-24,7309,paraderos nueva_ruta horario,"Tu sistema avanza: TransCaribe pone en operación, desde este lunes, nueva ruta a Ciudadela de la Paz"
+C001,2026-11-28,10234,paraderos desvio horario,"Programe sus viajes con antelación: este domingo, TransCaribe activa desvíos por el Ironman 70.3"
 C001,2026-11-09,10211,desvio horario festivo,Estos son los cambios en la operación de TransCaribe durante las Fiestas de la Independencia
 C001,2026-10-09,10176,paraderos desvio,"Atención: estos serán los cambios en las rutas de TransCaribe el fin de semana, por el Gran Fondo Nairo Fest"
 C001,2026-09-03,10070,paraderos desvio horario,"Este domingo, TransCaribe activa desvíos por el Ironman 5i50: programe sus viajes con antelación"
@@ -373,6 +374,7 @@ T100E,2020-03-12,1095,horario,Samir: el hombre de las filas en Transcaribe
 T100E,2019-11-26,1078,desvio horario,Así operará Transcaribe este 27 de noviembre por manifestaciones
 T100E,2019-04-14,1052,horario festivo,Conoce la operación de Transcaribe en Semana Santa
 T100E,2017-02-06,967,paraderos nueva_ruta horario tarifa,Alcalde de Cartagena dio inicio a nueva ruta de Transcaribe a Turbaco
+T101,2026-11-28,10234,paraderos desvio horario,"Programe sus viajes con antelación: este domingo, TransCaribe activa desvíos por el Ironman 70.3"
 T101,2026-10-09,10176,paraderos desvio,"Atención: estos serán los cambios en las rutas de TransCaribe el fin de semana, por el Gran Fondo Nairo Fest"
 T101,2026-09-03,10070,paraderos desvio horario,"Este domingo, TransCaribe activa desvíos por el Ironman 5i50: programe sus viajes con antelación"
 T101,2026-08-12,9878,horario,"Cartagena unida por Colombia: en el Patio Portal de TransCaribe, este jueves y viernes, se recibirán ayudas para afectados por el terremoto"
@@ -429,6 +431,7 @@ T101,2020-03-12,1095,horario,Samir: el hombre de las filas en Transcaribe
 T101,2019-11-26,1078,desvio horario,Así operará Transcaribe este 27 de noviembre por manifestaciones
 T101,2017-02-06,967,paraderos nueva_ruta horario tarifa,Alcalde de Cartagena dio inicio a nueva ruta de Transcaribe a Turbaco
 T101,2017-01-31,966,tarifa,Más avances de Transcaribe: Mañana miércoles Alcalde de Cartagena da apertura a estación El Prado
+T102,2026-11-28,10234,paraderos desvio horario,"Programe sus viajes con antelación: este domingo, TransCaribe activa desvíos por el Ironman 70.3"
 T102,2026-11-10,10215,paraderos desvio,"Durante todo el jueves, TransCaribe activa desvío en su ruta T102 Portal – Crespo"
 T102,2026-10-14,10180,,Dale vía a la vida: TransCaribe lanzó la decimoprimera edición del Mes de la seguridad vial
 T102,2026-10-09,10176,paraderos desvio,"Atención: estos serán los cambios en las rutas de TransCaribe el fin de semana, por el Gran Fondo Nairo Fest"
@@ -502,6 +505,7 @@ T102,2020-03-21,1103,horario,Transcaribe operará durante el toque de queda del 
 T102,2019-11-26,1078,desvio horario,Así operará Transcaribe este 27 de noviembre por manifestaciones
 T102,2018-11-27,1035,paraderos nueva_ruta frecuencia festivo tarifa,Mañana se inician recorridos pedagógicos de la nueva ruta de Transcaribe X102 Portal – Bosque – Centro
 T102,2017-02-06,967,paraderos nueva_ruta horario tarifa,Alcalde de Cartagena dio inicio a nueva ruta de Transcaribe a Turbaco
+T103,2026-11-28,10234,paraderos desvio horario,"Programe sus viajes con antelación: este domingo, TransCaribe activa desvíos por el Ironman 70.3"
 T103,2026-10-09,10176,paraderos desvio,"Atención: estos serán los cambios en las rutas de TransCaribe el fin de semana, por el Gran Fondo Nairo Fest"
 T103,2026-09-03,10070,paraderos desvio horario,"Este domingo, TransCaribe activa desvíos por el Ironman 5i50: programe sus viajes con antelación"
 T103,2026-08-12,9878,horario,"Cartagena unida por Colombia: en el Patio Portal de TransCaribe, este jueves y viernes, se recibirán ayudas para afectados por el terremoto"
@@ -566,6 +570,7 @@ T103,2017-10-30,999,horario tarifa,Transcaribe inicia a medidos de noviembre un 
 T103,2017-02-06,967,paraderos nueva_ruta horario tarifa,Alcalde de Cartagena dio inicio a nueva ruta de Transcaribe a Turbaco
 X016,2024-08-06,6091,paraderos nueva_ruta,"Diciendo y haciendo: Torices, Paseo Bolívar y sectores aledaños ya tienen ruta de Transcaribe"
 X016,2024-08-02,6077,paraderos nueva_ruta,Tu sistema sigue avanzando: Ruta C018 Bodeguita – Torices de Transcaribe inicia operación este 6 de agosto
+X101,2026-11-28,10234,paraderos desvio horario,"Programe sus viajes con antelación: este domingo, TransCaribe activa desvíos por el Ironman 70.3"
 X101,2026-10-09,10176,paraderos desvio,"Atención: estos serán los cambios en las rutas de TransCaribe el fin de semana, por el Gran Fondo Nairo Fest"
 X101,2026-09-03,10070,paraderos desvio horario,"Este domingo, TransCaribe activa desvíos por el Ironman 5i50: programe sus viajes con antelación"
 X101,2026-08-12,9878,horario,"Cartagena unida por Colombia: en el Patio Portal de TransCaribe, este jueves y viernes, se recibirán ayudas para afectados por el terremoto"
@@ -633,6 +638,7 @@ X101,2019-05-11,1057,nueva_ruta tarifa,La A101 La Carolina – Portal ya está e
 X101,2019-03-15,1043,desvio nueva_ruta horario tarifa,A paso firme avanza la implementación de Transcaribe
 X101,2019-02-16,1037,paraderos desvio horario frecuencia festivo tarifa,Ya arrancó la etapa comercial de la ruta X101 San José de los Campanos – 13 de Junio – Gaviotas – Centro
 X101,2019-02-15,1036,desvio nueva_ruta horario tarifa,2 mil usuarios se han subido a la ruta X101 San José de los Campanos-13 de Junio-Gaviotas – Centro
+X102,2026-11-28,10234,paraderos desvio horario,"Programe sus viajes con antelación: este domingo, TransCaribe activa desvíos por el Ironman 70.3"
 X102,2026-10-09,10176,paraderos desvio,"Atención: estos serán los cambios en las rutas de TransCaribe el fin de semana, por el Gran Fondo Nairo Fest"
 X102,2026-09-03,10070,paraderos desvio horario,"Este domingo, TransCaribe activa desvíos por el Ironman 5i50: programe sus viajes con antelación"
 X102,2026-03-05,8174,horario,"TransCaribe activó, de manera inmediata, sus protocolos de atención y acompañamiento, tras reporte de presunto caso de acoso en el sistema"
@@ -685,6 +691,7 @@ X102,2019-02-28,1041,nueva_ruta tarifa,Arrancó la nueva ruta Nuevo Bosque – S
 X102,2019-02-23,1040,nueva_ruta tarifa,La ruta A108 Campestre- Santa Lucía ya está en su etapa comercial
 X102,2019-02-20,1039,paraderos nueva_ruta tarifa,Hoy arranca nueva ruta Santa Lucía – Campestre
 X102,2018-11-27,1035,paraderos nueva_ruta frecuencia festivo tarifa,Mañana se inician recorridos pedagógicos de la nueva ruta de Transcaribe X102 Portal – Bosque – Centro
+X103,2026-11-28,10234,paraderos desvio horario,"Programe sus viajes con antelación: este domingo, TransCaribe activa desvíos por el Ironman 70.3"
 X103,2026-10-09,10176,paraderos desvio,"Atención: estos serán los cambios en las rutas de TransCaribe el fin de semana, por el Gran Fondo Nairo Fest"
 X103,2026-09-03,10070,paraderos desvio horario,"Este domingo, TransCaribe activa desvíos por el Ironman 5i50: programe sus viajes con antelación"
 X103,2026-08-01,9319,paraderos desvio,"Desde este lunes 3 de agosto, desvío en la Ruta X103 de TransCaribe"
@@ -736,6 +743,7 @@ X103,2019-03-15,1043,desvio nueva_ruta horario tarifa,A paso firme avanza la imp
 X103,2019-02-28,1041,nueva_ruta tarifa,Arrancó la nueva ruta Nuevo Bosque – Santa Lucía
 X103,2019-02-23,1040,nueva_ruta tarifa,La ruta A108 Campestre- Santa Lucía ya está en su etapa comercial
 X103,2019-02-20,1039,paraderos nueva_ruta tarifa,Hoy arranca nueva ruta Santa Lucía – Campestre
+X104,2026-11-28,10234,paraderos desvio horario,"Programe sus viajes con antelación: este domingo, TransCaribe activa desvíos por el Ironman 70.3"
 X104,2026-10-09,10176,paraderos desvio,"Atención: estos serán los cambios en las rutas de TransCaribe el fin de semana, por el Gran Fondo Nairo Fest"
 X104,2026-09-03,10070,paraderos desvio horario,"Este domingo, TransCaribe activa desvíos por el Ironman 5i50: programe sus viajes con antelación"
 X104,2026-08-12,9878,horario,"Cartagena unida por Colombia: en el Patio Portal de TransCaribe, este jueves y viernes, se recibirán ayudas para afectados por el terremoto"
@@ -789,6 +797,7 @@ X104,2020-02-06,1089,paraderos frecuencia,Transcaribe y Alcaldía Local 2 se une
 X104,2019-11-26,1078,desvio horario,Así operará Transcaribe este 27 de noviembre por manifestaciones
 X104,2018-11-27,1035,paraderos nueva_ruta frecuencia festivo tarifa,Mañana se inician recorridos pedagógicos de la nueva ruta de Transcaribe X102 Portal – Bosque – Centro
 X104,2018-10-02,1032,paraderos tarifa,Entre la noche del lunes y hoy se cometieron tres actos de vandalismo
+X105,2026-11-28,10234,paraderos desvio horario,"Programe sus viajes con antelación: este domingo, TransCaribe activa desvíos por el Ironman 70.3"
 X105,2026-10-14,10180,,Dale vía a la vida: TransCaribe lanzó la decimoprimera edición del Mes de la seguridad vial
 X105,2026-10-09,10176,paraderos desvio,"Atención: estos serán los cambios en las rutas de TransCaribe el fin de semana, por el Gran Fondo Nairo Fest"
 X105,2026-09-03,10070,paraderos desvio horario,"Este domingo, TransCaribe activa desvíos por el Ironman 5i50: programe sus viajes con antelación"
@@ -849,6 +858,7 @@ X105,2020-03-23,1105,horario frecuencia,Transcaribe continuará operación esta 
 X105,2020-03-21,1103,horario,Transcaribe operará durante el toque de queda del fin de semana
 X105,2019-11-26,1078,desvio horario,Así operará Transcaribe este 27 de noviembre por manifestaciones
 X105,2019-03-15,1043,desvio nueva_ruta horario tarifa,A paso firme avanza la implementación de Transcaribe
+X106,2026-11-28,10234,paraderos desvio horario,"Programe sus viajes con antelación: este domingo, TransCaribe activa desvíos por el Ironman 70.3"
 X106,2026-11-09,10211,desvio horario festivo,Estos son los cambios en la operación de TransCaribe durante las Fiestas de la Independencia
 X106,2026-10-09,10176,paraderos desvio,"Atención: estos serán los cambios en las rutas de TransCaribe el fin de semana, por el Gran Fondo Nairo Fest"
 X106,2026-09-03,10070,paraderos desvio horario,"Este domingo, TransCaribe activa desvíos por el Ironman 5i50: programe sus viajes con antelación"
