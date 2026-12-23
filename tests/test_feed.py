@@ -57,6 +57,17 @@ class Feed(unittest.TestCase):
                 self.assertGreaterEqual(a, last[s["trip_id"]], s["trip_id"])
             last[s["trip_id"]] = d
 
+    def test_round_trip_times(self):
+        """The two directions together take as long as in the study of 2021."""
+        end = {s["trip_id"]: seconds(s["arrival_time"]) for s in self.f["stop_times"]}
+        start = {s["trip_id"]: seconds(s["departure_time"]) for s in self.f["stop_times"] if s["stop_sequence"] == "1"}
+        shapes = defaultdict(dict)
+        for t in self.f["trips"]:
+            if t["shape_id"] != "20419":
+                shapes[self.number[t["route_id"]]][t["shape_id"]] = (end[t["trip_id"]] - start[t["trip_id"]]) / 60
+        for r in rows("data/cycle_times.csv"):
+            self.assertAlmostEqual(sum(shapes[r["route"]].values()), float(r["round_trip_min"]), delta=0.2, msg=r["route"])
+
     def test_references(self):
         stops = {s["stop_id"] for s in self.f["stops"]}
         self.assertEqual(len(stops), len(self.f["stops"]))

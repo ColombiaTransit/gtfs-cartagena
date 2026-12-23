@@ -52,7 +52,7 @@ Valid from {day(info['feed_start_date'])} to {day(info['feed_end_date'])}. {len(
 
 - **Routes, stops, lines and departures:** the app *Mi Bus Transcaribe*. The departures are those of {newest['weekday']} (working days), {newest['saturday']} (Saturdays) and {newest['sunday']} (Sundays).
 - **Public holidays** run as Sundays. On some special days Transcaribe runs another timetable or stops earlier, for example on 31 December. That is not in the feed.
-- **Times between stops:** calculated over the streets with GraphHopper, plus 20 seconds at every street stop and 30 seconds at every station. Traffic is not counted, so buses can take longer in the rush hour.
+- **Times between stops:** calculated over the streets with GraphHopper, with extra time at every stop. They are then made longer, so that a round trip takes as long as in a study for Transcaribe of 2021. Routes that are not in that study get the same average factor. The time is the same all day, so buses can be slower in the rush hour and faster in the evening.
 - **Names:** spelling and accents are corrected. Some destinations are the name of the area instead of the last stop.
 - **Fares:** COP 3,900 (Decreto 017 of 2026), or COP 2,900 with the reduced fare (Decreto 0176 of 2026). Transfers within 90 minutes are free. Transcaribe says that this holds for trips in the same direction; GTFS cannot show that.
 

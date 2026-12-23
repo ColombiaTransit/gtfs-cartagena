@@ -38,6 +38,7 @@ The timetable of 2, 5 and 6 December 2026 was the same as that of November, so t
 |---|---|
 | `raw/m2m/` | Snapshot of the app: routes, stops, lines and departures per date |
 | `data/running_times.csv` | Running time between stops |
+| `data/cycle_times.csv` | Round trip time per route, to scale the running times |
 | `data/name_words.csv`, `data/headsigns.csv` | Corrected names and destinations |
 | `data/service_changes_news.csv` | Detours and special days from the news (not in the feed) |
 | [docs/gtfs-design.md](docs/gtfs-design.md) | Model of the feed, ids and assumptions |
