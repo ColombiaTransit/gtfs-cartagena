@@ -92,6 +92,21 @@ def sample_dates() -> dict[str, list[str]]:
     return out
 
 
+def time_factors(variants: list[dict]) -> dict[str, float]:
+    """How much longer a trip takes than GraphHopper says, per route number. From the round
+    trip times in data/cycle_times.csv, mostly the Transcaribe study of 2021; the median of those
+    for the routes that are not in it. GraphHopper knows no traffic, lights or queues."""
+    with (ROOT / "data" / "cycle_times.csv").open(encoding="utf-8", newline="") as fh:
+        cycle = {r["route"]: float(r["round_trip_min"]) * 60 for r in csv.DictReader(fh)}
+    ours = Counter()
+    for v in variants:
+        if v["vid"] not in OUTBOUND_ONLY:
+            ours[v["line"]["numero"]] += v["offsets"][-1][0]
+    out = {n: cycle[n] / t for n, t in ours.items() if n in cycle}
+    middle = statistics.median(out.values())
+    return {n: out.get(n, middle) for n in ours}
+
+
 def station_of(name: str, stations: dict) -> tuple[dict, str] | None:
     m = CODE.match(name.strip())
     base, code = (m["base"], m["code"].upper() if m["code"].lower() != "desc" else "DESC") if m else (name.strip(), "")
@@ -278,6 +293,14 @@ def main() -> int:
             dwell = 0 if i in (0, len(seq_stops) - 1) else (DWELL_STATION if st["parent_station"] else DWELL_STREET)
             t_now += dwell
             offsets.append((arr, t_now))
+        v.update(offsets=offsets, pos=pos, seq_stops=seq_stops)
+
+    factors = time_factors(variants)
+    for v in variants:
+        l, vid, pos, seq_stops = v["line"], v["vid"], v["pos"], v["seq_stops"]
+        rid = str(l["id"])
+        k = factors[l["numero"]]
+        offsets = [(arr * k, dep * k) for arr, dep in v["offsets"]]
 
         headsign = CODE.sub(lambda m: m["base"], v["headsign"]) if v["headsign"] else ""
         headsign = headsigns.get(str(vid)) or names.clean(headsign).removeprefix("Transferencia ")

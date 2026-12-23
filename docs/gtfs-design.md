@@ -83,17 +83,22 @@ no `block_id` (the API does not say which vehicle runs which trips).
     the window) and "same medium". Assumed to apply to the TransCaribe card as
     well (the 2020 news 1096 said the same for the card, with four transfers).
 
+## Running times
+
+GraphHopper knows no traffic, traffic lights or queues at stations. Until 23 December 2026 the feed used its times plus
+the stops, and trips were far too short. `data/cycle_times.csv` has the round trip time per route: from the study
+*Informe Estudio Transcaribe 2021* (table 34, programmed cycle), and for C017 from the news of 2024 (four buses, one
+every 20 minutes). The build multiplies all times of a route, so that both directions together take that long. A105,
+A111, A118, C001, C018 and T102 get the median factor: they are not in the study, ran another line there, or have a
+cycle shorter than the driving time (T102).
+
+Check: Transcaribe publishes its own GTFS on datos.gov.co (6xuh-6mkx, December 2026, CC BY-ND 4.0). It has the same
+departures. Its trips took 1.7 times as long as ours before this change, and 1.04 times after it (median per
+variant). That feed is only used for this check; nothing is copied from it.
+
 ## Known limits
 
-- Running times are estimates. GraphHopper's bus profile gives bus lanes
-  (`highway=busway`, or `highway=service` without car access such as the
-  Transcaribe trunk) 40 km/h since 2026-11-26; before, they came out at
-  18 km/h. Checks: a route that starts its return trips later than its
-  outbound trips has a gap of at most running time + turnaround; the feed's
-  outbound times fit inside every such gap (T100E 20 min in 36, C018 15 in 17,
-  A102 12 in 22, C001 45 in 72). T101 now takes 21-22 min per direction (about
-  an hour round trip with turnaround, as Transcaribe says); X101 40-45 min
-  (Moovit 35-39). Calibrate further with the forecast endpoints or timed trips.
+- Running times are estimates and the same all day.
 - Announced changes (detours, suspended routes on special days) are not in the
   API's base schedule and not in the feed.
 - One stop (X101 "Frente I.E. Las Gaviotas") lies 137 m from its geometry.
