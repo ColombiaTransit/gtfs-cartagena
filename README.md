@@ -1,10 +1,15 @@
-# GTFS Cartagena (Transcaribe)
+# GTFS Cartagena
 
 GTFS feed for Transcaribe, the mass transit system of Cartagena de Indias, Colombia: 24 trunk, pre-trunk, feeder and complementary routes.
 
-**Download:** https://github.com/ColombiaTransit/gtfs-cartagena/releases/latest/download/transcaribe-gtfs.zip
+| Download | Contents |
+|---|---|
+| [gtfs-cartagena-metropolitana.zip](https://github.com/ColombiaTransit/gtfs-cartagena/releases/latest/download/gtfs-cartagena-metropolitana.zip) | Transcaribe and the city buses, with shared stops. Best for a trip planner |
+| [transcaribe-gtfs.zip](https://github.com/ColombiaTransit/gtfs-cartagena/releases/latest/download/transcaribe-gtfs.zip) | Transcaribe only |
 
-This feed is unofficial. Departures from the first stop are the planned times of Transcaribe. The times at all other stops are estimates. The [release notes](https://github.com/ColombiaTransit/gtfs-cartagena/releases/latest) list all assumptions. The other city buses (*transporte público colectivo*) are not included.
+Do not load both: all trips of Transcaribe would then be there twice.
+
+This feed is unofficial. Departures from the first stop are the planned times of Transcaribe. The times at all other stops are estimates. The [release notes](https://github.com/ColombiaTransit/gtfs-cartagena/releases/latest) list all assumptions. The city buses (*transporte público colectivo*) come from [gtfs-cartagena-urbanas](https://github.com/ColombiaTransit/gtfs-cartagena-urbanas), which also has its own release and notes. They are much less certain.
 
 ## Sources
 
@@ -22,7 +27,9 @@ python -m unittest discover -s tests
 
 This writes `build/transcaribe-gtfs.zip`. The calendar covers 26 weeks from the build date; use `--start` for another date.
 
-*Build and validate GTFS* does the same with the MobilityData validator. *Release GTFS* publishes the feed when the data or scripts change on `main`, and every month to extend the calendar. The download address stays the same.
+*Build and validate GTFS* does the same with the MobilityData validator. *Release GTFS* publishes the feed when the data or scripts change on `main`, and every month to extend the calendar. The download addresses stay the same.
+
+Both workflows also build the city bus feed from the `main` branch of its repository and join the feeds with `scripts/merge_feeds.py`. A change in the city bus feed reaches the combined feed with the next monthly release. To have it at once, start *Release GTFS* by hand.
 
 ## Updating the timetable
 
@@ -49,4 +56,4 @@ The timetable of 2, 5 and 6 December 2026 was the same as that of November, so t
 
 - Find out if the detours of X103 and X104 still apply ([#33](https://github.com/ColombiaTransit/gtfs-cartagena/issues/33)).
 - Add special days, such as 31 December.
-- Research the other city buses.
+- Improve the city buses: see the next steps in [gtfs-cartagena-urbanas](https://github.com/ColombiaTransit/gtfs-cartagena-urbanas).
