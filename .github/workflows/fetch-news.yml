@@ -33,5 +33,6 @@ jobs:
             echo "No changes."
           else
             git commit -m "Update Transcaribe news ($(date -u +%Y-%m-%d))"
+            git pull --rebase -X theirs origin "$GITHUB_REF_NAME"
             git push
           fi

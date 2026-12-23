@@ -7,12 +7,16 @@ on:
   workflow_dispatch:
     inputs:
       dates:
-        description: "Dates for the departures (YYYY-MM-DD, space separated; past dates or this week), or --terminals for the start/end points only"
-        required: true
-        default: "2026-12-02 2026-12-05 2026-12-06 2026-12-08"
+        description: "Dates for the departures (YYYY-MM-DD, space separated; past dates or this week), or --terminals for the start/end points only. Empty: last working day, Saturday and Sunday"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+
+concurrency:
+  group: fetch-m2m
+  cancel-in-progress: false
 
 jobs:
   fetch:
@@ -25,12 +29,15 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install -r requirements.txt
 
       - name: Fetch snapshot
         env:
           DATES: ${{ github.event.inputs.dates }}
-        run: python scripts/fetch_m2m.py $DATES
+        run: |
+          [ -n "$DATES" ] || DATES="$(python scripts/gtfs_calendar.py --recent)"
+          echo "Dates: $DATES"
+          python scripts/fetch_m2m.py $DATES
 
       - name: Commit
         run: |
@@ -41,5 +48,6 @@ jobs:
             echo "No changes."
           else
             git commit -m "Mi Bus Transcaribe API snapshot ($(date -u +%Y-%m-%d))"
+            git pull --rebase -X theirs origin "$GITHUB_REF_NAME"
             git push
           fi

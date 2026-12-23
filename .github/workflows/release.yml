@@ -1,0 +1,56 @@
+name: Release GTFS
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/**
+      - raw/m2m/**
+      - scripts/build_gtfs.py
+      - scripts/names.py
+      - scripts/gtfs_calendar.py
+      - scripts/release_notes.py
+      - .github/workflows/release.yml
+  schedule:
+    - cron: '25 12 23 * *'  # monthly: extends the calendar
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cartagena-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build-gtfs.yml
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gtfs-cartagena
+          path: release
+      - name: Check feed and write release notes
+        run: python scripts/release_notes.py release > notes.md
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          day="$(TZ=America/Bogota date +%Y.%m.%d)"
+          cp release/validation/report.html release/validation-report.html
+          # The asset name is fixed: releases/latest/download/transcaribe-gtfs.zip
+          gh release create "v$day-$GITHUB_RUN_NUMBER" \
+            release/transcaribe-gtfs.zip \
+            release/validation-report.html \
+            --target "$GITHUB_SHA" --latest \
+            --title "Transcaribe GTFS $day" --notes-file notes.md
+          # Until December 2026 the feed was published under the tag "latest"; keep that address up to date.
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest release/transcaribe-gtfs.zip release/validation-report.html --clobber
+            gh release edit latest --title "Current GTFS ($day)" --notes-file notes.md --latest=false
+          fi
