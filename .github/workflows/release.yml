@@ -8,10 +8,11 @@ on:
       - scripts/build_gtfs.py
       - scripts/names.py
       - scripts/gtfs_calendar.py
+      - scripts/merge_feeds.py
       - scripts/release_notes.py
       - .github/workflows/release.yml
   schedule:
-    - cron: '25 12 23 * *'  # monthly: extends the calendar
+    - cron: '25 12 23 * *'  # monthly: extends the calendar and takes the newest city bus feed
   workflow_dispatch:
 permissions:
   contents: write
@@ -47,12 +48,15 @@ jobs:
           set -euo pipefail
           day="$(TZ=America/Bogota date +%Y.%m.%d)"
           cp release/validation/report.html release/validation-report.html
-          # The asset name is fixed: releases/latest/download/transcaribe-gtfs.zip
+          cp release/validation-metropolitana/report.html release/validation-report-metropolitana.html
+          # The names are fixed: releases/latest/download/transcaribe-gtfs.zip and gtfs-cartagena-metropolitana.zip
           gh release create "v$day-$GITHUB_RUN_NUMBER" \
             release/transcaribe-gtfs.zip \
+            release/gtfs-cartagena-metropolitana.zip \
             release/validation-report.html \
+            release/validation-report-metropolitana.html \
             --target "$GITHUB_SHA" --latest \
-            --title "Transcaribe GTFS $day" --notes-file notes.md
+            --title "Cartagena GTFS $day" --notes-file notes.md
           # Until December 2026 the feed was published under the tag "latest"; keep that address up to date.
           if gh release view latest >/dev/null 2>&1; then
             gh release upload latest release/transcaribe-gtfs.zip release/validation-report.html --clobber

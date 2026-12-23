@@ -18,12 +18,22 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Get the city bus feed
+        uses: actions/checkout@v4
+        with:
+          repository: ColombiaTransit/gtfs-cartagena-urbanas
+          path: urbanas
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - name: Build feed
-        run: python scripts/build_gtfs.py
+      - name: Build both feeds for the same day and merge them
+        run: |
+          set -euo pipefail
+          day="$(TZ=America/Bogota date +%F)"
+          python scripts/build_gtfs.py --start "$day"
+          python urbanas/scripts/build_gtfs.py --start "$day" --output build/urbanas.zip
+          python scripts/merge_feeds.py build/transcaribe-gtfs.zip build/urbanas.zip build/gtfs-cartagena-metropolitana.zip
       - name: Tests
         run: python -m unittest discover -s tests -v
       - uses: actions/setup-java@v4
@@ -40,12 +50,16 @@ jobs:
             sleep 10
           done
           java -jar validator.jar -i build/transcaribe-gtfs.zip -o build/validation -c co
+          java -jar validator.jar -i build/gtfs-cartagena-metropolitana.zip -o build/validation-metropolitana -c co
           python3 - <<'PY'
           import json, sys
-          notices = json.load(open('build/validation/report.json')).get('notices', [])
-          for n in notices:
-              print(f"{n['severity']:8} {n['code']} ({n['totalNotices']})", n['sampleNotices'][:2])
-          sys.exit(any(n['severity'] == 'ERROR' for n in notices))
+          errors = False
+          for folder in ('validation', 'validation-metropolitana'):
+              print(folder)
+              for n in json.load(open(f'build/{folder}/report.json')).get('notices', []):
+                  print(f"{n['severity']:8} {n['code']} ({n['totalNotices']})", n['sampleNotices'][:2])
+                  errors |= n['severity'] == 'ERROR'
+          sys.exit(errors)
           PY
       - name: Preview release notes
         run: python scripts/release_notes.py build | tee "$GITHUB_STEP_SUMMARY"
@@ -55,5 +69,7 @@ jobs:
           name: gtfs-cartagena
           path: |
             build/transcaribe-gtfs.zip
+            build/gtfs-cartagena-metropolitana.zip
             build/validation/
+            build/validation-metropolitana/
           retention-days: 7
