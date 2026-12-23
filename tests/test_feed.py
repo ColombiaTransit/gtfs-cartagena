@@ -63,6 +63,9 @@ class Feed(unittest.TestCase):
         self.assertLessEqual({s["stop_id"] for s in self.f["stop_times"]}, stops)
         self.assertEqual({t["trip_id"] for t in self.f["trips"]}, {s["trip_id"] for s in self.f["stop_times"]})
 
+    def test_no_double_departures(self):
+        self.assertEqual([t["trip_id"] for t in self.f["trips"] if t["trip_id"].count("_") != 2], [])
+
     def test_names(self):
         for s in self.f["stops"]:
             self.assertNotRegex(s["stop_name"], r"\*| Vuelta$|  | De |^\s*$")

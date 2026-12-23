@@ -283,13 +283,12 @@ def main() -> int:
         headsign = headsigns.get(str(vid)) or names.clean(headsign).removeprefix("Transferencia ")
         direction_id = 1 if v["dir"] == "VUELTA" or vid in OUTBOUND_ONLY else 0
         for svc in samples:
-            used = Counter()
-            for hhmm in departures[svc].get(vid, []):
+            # the API lists some departures twice; for passengers that is one trip
+            for hhmm in dict.fromkeys(departures[svc].get(vid, [])):
                 h, m = map(int, hhmm.split(":"))
                 base = h * 3600 + m * 60
                 tag = f"{h:02d}{m:02d}"
-                used[tag] += 1
-                trip_id = f"{vid}_{svc}_{tag}" + (f"_{used[tag]}" if used[tag] > 1 else "")
+                trip_id = f"{vid}_{svc}_{tag}"
                 trips.append({"route_id": rid, "service_id": svc, "trip_id": trip_id, "trip_headsign": headsign,
                               "direction_id": direction_id, "shape_id": str(vid)})
                 for i, (s, (arr, dep)) in enumerate(zip(seq_stops, offsets)):

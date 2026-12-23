@@ -18,7 +18,7 @@ forecast endpoints without changing the static identifiers.
 | `shape_id` | route variant `id_migracao`, e.g. `20337` | `patternId` |
 | `stop_id` | numeric stop id, e.g. `242283` (also `stop_code`) | `pointLocationId` |
 | `service_id` | `weekday`, `saturday`, `sunday` | |
-| `trip_id` | `<id_migracao>_<service_id>_<HHMM>` of the departure from the first stop (suffix `_2` on a repeated minute), e.g. `20337_weekday_0508` | `patternId` + nearest scheduled departure |
+| `trip_id` | `<id_migracao>_<service_id>_<HHMM>` of the departure from the first stop (a minute that the API gives twice is one trip), e.g. `20337_weekday_0508` | `patternId` + nearest scheduled departure |
 | `parent_station` | `st_<name>`, e.g. `st_bazurto` (our own; the API has no station objects) | |
 
 A rebuild from a new snapshot keeps the same ids for the same lines, variants,
