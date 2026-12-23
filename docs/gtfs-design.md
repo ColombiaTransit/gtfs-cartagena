@@ -3,7 +3,8 @@
 Built by `scripts/build_gtfs.py` from the Mi Bus Transcaribe API snapshot
 (`raw/m2m/`, see `docs/mibus-transcaribe-api.md`), the GraphHopper running
 times (`data/running_times.csv`) and the holiday calendar
-(`scripts/gtfs_calendar.py`). One-off build; no daily refresh.
+(`scripts/gtfs_calendar.py`). No daily refresh: a new snapshot is
+fetched by hand, and the newest date per day type is used.
 
 The model is chosen so that GTFS-Realtime can be added later from the API's
 forecast endpoints without changing the static identifiers.
@@ -17,7 +18,7 @@ forecast endpoints without changing the static identifiers.
 | `shape_id` | route variant `id_migracao`, e.g. `20337` | `patternId` |
 | `stop_id` | numeric stop id, e.g. `242283` (also `stop_code`) | `pointLocationId` |
 | `service_id` | `weekday`, `saturday`, `sunday` | |
-| `trip_id` | `<id_migracao>_<service_id>_<HHMM>` of the departure from the first stop (suffix `_2` on a repeated minute), e.g. `20337_weekday_0508` | `patternId` + nearest scheduled departure |
+| `trip_id` | `<id_migracao>_<service_id>_<HHMM>` of the departure from the first stop (a minute that the API gives twice is one trip), e.g. `20337_weekday_0508` | `patternId` + nearest scheduled departure |
 | `parent_station` | `st_<name>`, e.g. `st_bazurto` (our own; the API has no station objects) | |
 
 A rebuild from a new snapshot keeps the same ids for the same lines, variants,
@@ -99,17 +100,17 @@ no `block_id` (the API does not say which vehicle runs which trips).
 - Licensing of the API data settled 2026-11-26; the feed is published as a
   GitHub release (see Publication).
 
-## Validation
+## Names
 
-MobilityData GTFS Validator 7.1.0 (country `co`), build of 2026-11-25:
-no errors; 1 warning (`stop_too_far_from_shape_using_user_distance`, the stop
-above).
+`scripts/names.py` cleans the names of the API: accents and typing errors (`data/name_words.csv`), capitals, and
+the marks `*`, `V` and `Vuelta` for the stop on the other side of the road. `data/headsigns.csv` gives the
+destination on the bus where the API only names the last stop ("Tienda Glorimar" becomes "Crespo").
+The ids do not change.
 
-## Publication
+## Validation and publication
 
-The workflow *Publish GTFS* (`.github/workflows/publish-gtfs.yml`, started by
-hand) builds and validates the feed, stops on validator errors, and publishes it.
-Each version is a dated GitHub release `v<feed_version>` with
-`transcaribe-gtfs.zip` and the validator report. The release `latest` carries
-the same files and is replaced with every new version, so the current feed is
-always at https://github.com/ColombiaTransit/gtfs-cartagena/releases/latest/download/transcaribe-gtfs.zip
+*Build and validate GTFS* runs the tests, builds the feed and runs the MobilityData validator on every pull request.
+*Release GTFS* does the same and publishes, when the data or scripts change on `main` and every month on day 23.
+The assets keep their names, so the current feed is always at
+https://github.com/ColombiaTransit/gtfs-cartagena/releases/latest/download/transcaribe-gtfs.zip
+The older release with the tag `latest` gets the same files.

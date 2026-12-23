@@ -20,6 +20,7 @@ the feed is rebuilt (needed to match GTFS-Realtime later).
 
 Usage: python scripts/gtfs_calendar.py START END [OUTDIR]   (YYYY-MM-DD; default
        OUTDIR data/gtfs) - writes the two files, for a look before the full build.
+       python scripts/gtfs_calendar.py --recent   prints the last working day, Saturday and Sunday
 """
 
 from __future__ import annotations
@@ -84,7 +85,20 @@ def write(start: date, end: date, outdir: Path) -> tuple[int, int]:
     return len(cal), len(dates)
 
 
+def recent(today: date) -> list[date]:
+    """The last day of every day type before today, without public holidays."""
+    out = {}
+    for back in range(1, 60):
+        day = today - timedelta(days=back)
+        if not festivos(day, day):
+            out.setdefault(service_of(day), day)
+    return sorted(out.values())
+
+
 def main() -> int:
+    if sys.argv[1:] == ["--recent"]:
+        print(*recent(date.today()))
+        return 0
     if len(sys.argv) < 3:
         print(__doc__)
         return 1

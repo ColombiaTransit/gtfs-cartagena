@@ -4,7 +4,7 @@ Build the static GTFS feed for Transcaribe from the API snapshot (raw/m2m/),
 the GraphHopper running times (data/running_times.csv) and the holiday
 calendar. See docs/gtfs-design.md for the model and the identifiers.
 
-Usage: python scripts/build_gtfs.py [--start YYYY-MM-DD] [--end YYYY-MM-DD]  (default: today + 182 days)
+Usage: python scripts/build_gtfs.py [--start YYYY-MM-DD] [--end YYYY-MM-DD]  (default: today in Bogotá + 182 days)
 Writes build/gtfs/*.txt and build/transcaribe-gtfs.zip.
 """
 
@@ -18,11 +18,13 @@ import statistics
 import sys
 import zipfile
 from collections import Counter, defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gtfs_calendar  # noqa: E402
+import names  # noqa: E402
 from match_stops import Line, latlon, norm, xy  # noqa: E402
 from running_times import orient, positions  # noqa: E402
 
@@ -32,9 +34,7 @@ BUILD = ROOT / "build"
 OUT = BUILD / "gtfs"
 
 EXCLUDE = ("A000",)                    # test lines
-# one sample date per service day type; the snapshot shows all weekdays are equal
-SAMPLE_DATES = {"weekday": ["2026-11-26", "2026-11-20", "2026-11-23"],
-                "saturday": ["2026-11-21"], "sunday": ["2026-11-22"]}
+OUTBOUND_ONLY = {20419}                # X106 to the Gobernación: leaves the centre, like the VUELTA of X106
 DWELL_STREET = 20                      # s at a street stop
 DWELL_STATION = 30                     # s at a trunk station platform
 FARE_GENERAL = 3900                    # COP, since 23 Jan 2026
@@ -80,6 +80,18 @@ def stations_from_repo() -> dict[str, dict]:
     return out
 
 
+def sample_dates() -> dict[str, list[str]]:
+    """Dates in the snapshot per service day type, newest first. The newest is used, the
+    others are only compared with it. Public holidays are left out: the API still shows
+    some routes on them that do not run."""
+    out = {svc: [] for svc in gtfs_calendar.SERVICES}
+    for path in sorted((M2M / "departure").iterdir(), reverse=True):
+        day = date.fromisoformat(path.name)
+        if not gtfs_calendar.festivos(day, day):
+            out[gtfs_calendar.service_of(day)].append(path.name)
+    return out
+
+
 def station_of(name: str, stations: dict) -> tuple[dict, str] | None:
     m = CODE.match(name.strip())
     base, code = (m["base"], m["code"].upper() if m["code"].lower() != "desc" else "DESC") if m else (name.strip(), "")
@@ -89,11 +101,15 @@ def station_of(name: str, stations: dict) -> tuple[dict, str] | None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--start", default=date.today().isoformat())
+    today = datetime.now(ZoneInfo("America/Bogota")).date()
+    ap.add_argument("--start", default=today.isoformat())
     ap.add_argument("--end", default=None, help="default: START + 182 days")
     args = ap.parse_args()
     start = date.fromisoformat(args.start)
     end = date.fromisoformat(args.end) if args.end else start + timedelta(days=182)
+    samples = sample_dates()
+    with (ROOT / "data" / "headsigns.csv").open(encoding="utf-8", newline="") as fh:
+        headsigns = {r["shape_id"]: r["headsign"] for r in csv.DictReader(fh)}
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.glob("*.txt"):
         f.unlink()
@@ -192,12 +208,17 @@ def main() -> int:
         print(f"terminal {tid} ({name}) not in terminals.json: end of the geometry", file=sys.stderr)
         add_stop(tid, name, lat, lon)
 
+    raw_names = frozenset(s["stop_name"] for s in stops.values())
+    for s in stops.values():
+        if not s["parent_station"]:
+            s["stop_name"] = names.clean(s["stop_name"], raw_names)
+
     # ---------------------------------------------------------------- routes, shapes, trips, stop_times
     routes, shapes, trips, stop_times, attributions = [], [], [], [], []
     seen_routes = set()
-    departures = {svc: {} for svc in SAMPLE_DATES}
+    departures = {svc: {} for svc in samples}
     for v in variants:
-        for svc, ds in SAMPLE_DATES.items():
+        for svc, ds in samples.items():
             got = []
             for d in ds:
                 path = M2M / "departure" / d / f"{v['vid']}.json"
@@ -214,6 +235,9 @@ def main() -> int:
             seen_routes.add(rid)
             kind, colour = ROUTE_TYPES.get(l["numero"][0], ("", "666666"))
             long_name = re.sub(rf"^{re.escape(l['numero'])}\s*", "", l["name"]).strip().title()
+            long_name = " - ".join(names.clean(x) for x in re.split(r"\s*-\s*", long_name))
+            if l["numero"].endswith("E"):
+                long_name += " (expreso)"
             routes.append({"route_id": rid, "agency_id": "transcaribe", "route_short_name": l["numero"],
                            "route_long_name": long_name, "route_desc": kind, "route_type": 3,
                            "route_color": colour, "route_text_color": "FFFFFF"})
@@ -256,15 +280,15 @@ def main() -> int:
             offsets.append((arr, t_now))
 
         headsign = CODE.sub(lambda m: m["base"], v["headsign"]) if v["headsign"] else ""
-        direction_id = 1 if v["dir"] == "VUELTA" else 0
-        for svc in SAMPLE_DATES:
-            used = Counter()
-            for hhmm in departures[svc].get(vid, []):
+        headsign = headsigns.get(str(vid)) or names.clean(headsign).removeprefix("Transferencia ")
+        direction_id = 1 if v["dir"] == "VUELTA" or vid in OUTBOUND_ONLY else 0
+        for svc in samples:
+            # the API lists some departures twice; for passengers that is one trip
+            for hhmm in dict.fromkeys(departures[svc].get(vid, [])):
                 h, m = map(int, hhmm.split(":"))
                 base = h * 3600 + m * 60
                 tag = f"{h:02d}{m:02d}"
-                used[tag] += 1
-                trip_id = f"{vid}_{svc}_{tag}" + (f"_{used[tag]}" if used[tag] > 1 else "")
+                trip_id = f"{vid}_{svc}_{tag}"
                 trips.append({"route_id": rid, "service_id": svc, "trip_id": trip_id, "trip_headsign": headsign,
                               "direction_id": direction_id, "shape_id": str(vid)})
                 for i, (s, (arr, dep)) in enumerate(zip(seq_stops, offsets)):
@@ -285,15 +309,14 @@ def main() -> int:
     write("attributions.txt", attributions)
     gtfs_calendar.write(start, end, OUT)
     write("feed_info.txt", [{"feed_publisher_name": "ColombiaTransit",
-                             "feed_publisher_url": "https://github.com/ColombiaTransit/gtfs-cartagena",
+                             "feed_publisher_url": "https://colombiatransit.co",
                              "feed_lang": "es",
                              "feed_contact_url": "https://github.com/ColombiaTransit/gtfs-cartagena/issues",
                              "feed_start_date": start.strftime("%Y%m%d"),
                              "feed_end_date": end.strftime("%Y%m%d"),
-                             "feed_version": date.today().isoformat()}])
+                             "feed_version": today.isoformat()}])
 
-    # Fares v2: a flat fare per leg (no transfer rules yet: the 2020 rule of four
-    # transfers in 90 minutes is not confirmed). General fare: raw/m2m/valorTarifa.json
+    # Fares v2: a flat fare per leg. General fare: raw/m2m/valorTarifa.json
     # and Decreto 017 de 2026; reduced fare: Decreto 0176 de 2026, personalised card only.
     fare_general = FARE_GENERAL
     vt = M2M / "valorTarifa.json"
@@ -327,6 +350,7 @@ def main() -> int:
                                        "fare_product_id": ""}])
 
     zpath = BUILD / "transcaribe-gtfs.zip"
+    zpath.unlink(missing_ok=True)
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(OUT.glob("*.txt")):
             z.write(f, f.name)

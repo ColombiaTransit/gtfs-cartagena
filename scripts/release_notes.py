@@ -1,0 +1,82 @@
+"""Check the built feed and print the release notes in Markdown."""
+import csv
+import io
+import json
+import sys
+import zipfile
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+import gtfs_calendar
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = "https://github.com/ColombiaTransit/gtfs-cartagena"
+
+
+def main(directory):
+    notices = json.loads((directory / "validation/report.json").read_text())["notices"]
+    count = lambda level: sum(n.get("totalNotices", 0) for n in notices if n.get("severity") == level)
+    if count("ERROR"):
+        raise SystemExit("Validator errors; refusing release")
+    with zipfile.ZipFile(directory / "transcaribe-gtfs.zip") as z:
+        rows = lambda name: csv.DictReader(io.StringIO(z.read(name + ".txt").decode()))
+        routes, stops, trips, info = list(rows("routes")), list(rows("stops")), list(rows("trips")), next(rows("feed_info"))
+        first = {s["trip_id"]: s["departure_time"][:5] for s in rows("stop_times") if s["stop_sequence"] == "1"}
+    day = lambda d: f"{d[:4]}-{d[4:6]}-{d[6:]}"
+    dates = defaultdict(list)
+    for path in (ROOT / "raw/m2m/departure").iterdir():
+        d = date.fromisoformat(path.name)
+        if not gtfs_calendar.festivos(d, d):
+            dates[gtfs_calendar.service_of(d)].append(path.name)
+    newest = {k: max(v) for k, v in dates.items()}
+    starts = defaultdict(list)
+    for t in trips:
+        starts[t["route_id"], t["service_id"]].append(first[t["trip_id"]])
+
+    def cell(route, service):
+        s = starts.get((route, service))
+        return f"{len(s)} ({min(s)}-{max(s)})" if s else "-"
+
+    table = "\n".join(f"| {r['route_short_name']} | {r['route_long_name']} | " + " | ".join(cell(r["route_id"], s) for s in ("weekday", "saturday", "sunday")) + " |" for r in routes)
+    stations = sum(s["location_type"] == "1" for s in stops)
+    print(f"""GTFS feed for Transcaribe, the mass transit system of Cartagena de Indias. Unofficial: made by ColombiaTransit, not by Transcaribe.
+
+**Departures from the first stop are the planned times of Transcaribe. The times at all other stops are estimates.**
+
+**Download:** {REPO}/releases/latest/download/transcaribe-gtfs.zip
+
+Valid from {day(info['feed_start_date'])} to {day(info['feed_end_date'])}. {len(routes)} routes, {len(stops) - stations} stops and platforms, {stations} stations, {len(trips)} trips. MobilityData validator: errors 0, warnings {count('WARNING')}.
+
+## Sources and assumptions
+
+- **Routes, stops, lines and departures:** the app *Mi Bus Transcaribe*. The departures are those of {newest['weekday']} (working days), {newest['saturday']} (Saturdays) and {newest['sunday']} (Sundays).
+- **Public holidays** run as Sundays. On some special days Transcaribe runs another timetable or stops earlier, for example on 31 December. That is not in the feed.
+- **Times between stops:** calculated over the streets with GraphHopper, plus 20 seconds at every street stop and 30 seconds at every station. Traffic is not counted, so buses can take longer in the rush hour.
+- **Names:** spelling and accents are corrected. Some destinations are the name of the area instead of the last stop.
+- **Fares:** COP 3,900 (Decreto 017 of 2026), or COP 2,900 with the reduced fare (Decreto 0176 of 2026). Transfers within 90 minutes are free. Transcaribe says that this holds for trips in the same direction; GTFS cannot show that.
+
+## Known limits
+
+- **Detours of X103 and X104:** Transcaribe announced detours for road works on Avenida del Consulado (X103) and Avenida Pedro Romero (X104) in 2025 and 2026. No end date was found. The feed shows the normal routes, so some stops may be out of use.
+- **Route C016** is not in the feed. It is no longer in the app, and A118 has almost the same stops.
+- **Other city buses** (the *transporte público colectivo*) are not in the feed.
+- **X101:** the position of the stop *Frente I.E. Las Gaviotas* is about 140 m from the line.
+
+## Routes
+
+Number of trips in both directions, with the first and last departure.
+
+| Route | Name | Working days | Saturdays | Sundays and holidays |
+|---|---|---|---|---|
+{table}
+
+Corrections are welcome as an [issue]({REPO}/issues), in Spanish or English. [docs/gtfs-design.md]({REPO}/blob/main/docs/gtfs-design.md) describes how the feed is made.
+
+Running times, station positions and some checks use data © OpenStreetMap contributors, available under the [ODbL](https://www.openstreetmap.org/copyright). Cartagena open data is used under CC BY.
+
+> **En español:** feed no oficial de Transcaribe. Las salidas desde la primera parada son las programadas por Transcaribe; las horas en las demás paradas son estimadas. Los festivos operan como domingo. No incluye desvíos ni horarios especiales, ni los buses del transporte público colectivo.""")
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))

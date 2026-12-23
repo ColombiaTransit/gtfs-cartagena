@@ -1,13 +1,12 @@
 # M2M Control API snapshots
 
 Data from the API behind the *Mi Bus Transcaribe* app (M2M Control, client
-1343). See `docs/mibus-transcaribe-api.md`. Licensing is still to be asked
-before the data goes into a published feed.
+1343). See `docs/mibus-transcaribe-api.md`. Licensing was settled on 2026-11-26.
 
 ## Snapshot
 
 `scripts/fetch_m2m.py` (workflow *Fetch Mi Bus Transcaribe API snapshot*,
-started by hand with the dates to fetch) stores `allLines.json`,
+started by hand; without dates it takes the last working day, Saturday and Sunday) stores `allLines.json`,
 `allPoints.json`, `pattern/<line id>.json`, `bustop/<id_migracao>.json`,
 `departure/<date>/<id_migracao>.json` and `manifest.json` (time, HTTP status,
 size and sha256 per file). Test lines (A000) are skipped.
