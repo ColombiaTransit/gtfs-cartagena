@@ -568,9 +568,7 @@ Both return a JSON array (empty = no predictions) of:
 | `acessibilidade` | Accessibility flag, meaning unknown | |
 | `trajetos[].idString` | MongoDB variant id | |
 
-No GPS timestamp and no reference to a scheduled trip. Open: unit of
-`arrivalTime` (probably minutes), meaning and age of the position, prediction
-horizon, refresh interval, a central endpoint for all vehicles.
+No GPS timestamp and no reference to a scheduled trip. **Follow-up 2026-12-26:** [APK bytecode reinspection](realtime-apk-semantics-2026-12-26.md) confirms the client interprets `arrivalTime` as minutes and `latLng` as the bus marker position; the selected-screen timer is 30 seconds. Backend measurement age, prediction horizon, official fleet-wide endpoint and trip assignment remain unknown.
 
 **Possible use for the static feed (running times, issue #25):** the predicted
 arrival of the same vehicle (`idVeiculo`) at successive stops of a variant,

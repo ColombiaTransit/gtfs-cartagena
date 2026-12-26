@@ -1,0 +1,971 @@
+{
+  "method": "Offline greedy set multicover, no live requests; excludes endpoints, alighting-only name and pickup_type=1",
+  "release_sha256": "be3f7863b59b45390d588e51805b2f63055a695bc8128ce332bafcf4ae026efe",
+  "eligible_stop_count": 587,
+  "variant_count": 46,
+  "plans": [
+    {
+      "target_distinct_stops_per_variant": 1,
+      "selected_count": 16,
+      "unmet": {},
+      "selection": [
+        {
+          "stop_id": "242330",
+          "stop_name": "Centro A1",
+          "shape_ids": [
+            "20361",
+            "20363",
+            "20369",
+            "20371",
+            "20378",
+            "20415"
+          ]
+        },
+        {
+          "stop_id": "242143",
+          "stop_name": "Los Ejecutivos A2",
+          "shape_ids": [
+            "20362",
+            "20366",
+            "20372",
+            "20379",
+            "20419"
+          ]
+        },
+        {
+          "stop_id": "242545",
+          "stop_name": "Altamare",
+          "shape_ids": [
+            "20347",
+            "20349",
+            "20374",
+            "26848",
+            "27136"
+          ]
+        },
+        {
+          "stop_id": "242087",
+          "stop_name": "Aguas de Cartagena",
+          "shape_ids": [
+            "20343",
+            "20355",
+            "20368",
+            "20370"
+          ]
+        },
+        {
+          "stop_id": "242154",
+          "stop_name": "Ipanema",
+          "shape_ids": [
+            "20348",
+            "20350",
+            "20373",
+            "27137"
+          ]
+        },
+        {
+          "stop_id": "242336",
+          "stop_name": "Clínica Blas de Lezo",
+          "shape_ids": [
+            "20341",
+            "20342",
+            "20346",
+            "20367",
+            "20369"
+          ]
+        },
+        {
+          "stop_id": "242172",
+          "stop_name": "Restaurante Chung Fa",
+          "shape_ids": [
+            "20338",
+            "20340",
+            "20377"
+          ]
+        },
+        {
+          "stop_id": "242325",
+          "stop_name": "Calamarí",
+          "shape_ids": [
+            "20352",
+            "20354",
+            "20376"
+          ]
+        },
+        {
+          "stop_id": "242132",
+          "stop_name": "Iglesia Cristiana El Acta del Pacto",
+          "shape_ids": [
+            "20339",
+            "20357"
+          ]
+        },
+        {
+          "stop_id": "242349",
+          "stop_name": "Cuatro Vientos A1",
+          "shape_ids": [
+            "20359",
+            "20365"
+          ]
+        },
+        {
+          "stop_id": "242387",
+          "stop_name": "Madre Bernarda B2",
+          "shape_ids": [
+            "20360",
+            "20364",
+            "20368"
+          ]
+        },
+        {
+          "stop_id": "242410",
+          "stop_name": "Restaurante La Florida",
+          "shape_ids": [
+            "20353",
+            "20356"
+          ]
+        },
+        {
+          "stop_id": "242106",
+          "stop_name": "CC. San Fernando",
+          "shape_ids": [
+            "20337",
+            "20372"
+          ]
+        },
+        {
+          "stop_id": "242147",
+          "stop_name": "Los Abetos",
+          "shape_ids": [
+            "20351",
+            "20371",
+            "26848"
+          ]
+        },
+        {
+          "stop_id": "245179",
+          "stop_name": "Colegio Liceo Bolívar",
+          "shape_ids": [
+            "20674"
+          ]
+        },
+        {
+          "stop_id": "245180",
+          "stop_name": "Lubricantes y Filtros del Caribe",
+          "shape_ids": [
+            "20673"
+          ]
+        }
+      ]
+    },
+    {
+      "target_distinct_stops_per_variant": 2,
+      "selected_count": 34,
+      "unmet": {},
+      "selection": [
+        {
+          "stop_id": "242330",
+          "stop_name": "Centro A1",
+          "shape_ids": [
+            "20361",
+            "20363",
+            "20369",
+            "20371",
+            "20378",
+            "20415"
+          ]
+        },
+        {
+          "stop_id": "242143",
+          "stop_name": "Los Ejecutivos A2",
+          "shape_ids": [
+            "20362",
+            "20366",
+            "20372",
+            "20379",
+            "20419"
+          ]
+        },
+        {
+          "stop_id": "242161",
+          "stop_name": "La Popa A2",
+          "shape_ids": [
+            "20362",
+            "20366",
+            "20374",
+            "20379",
+            "20419"
+          ]
+        },
+        {
+          "stop_id": "242247",
+          "stop_name": "Chambacú A1",
+          "shape_ids": [
+            "20361",
+            "20363",
+            "20365",
+            "20371",
+            "20373"
+          ]
+        },
+        {
+          "stop_id": "242336",
+          "stop_name": "Clínica Blas de Lezo",
+          "shape_ids": [
+            "20341",
+            "20342",
+            "20346",
+            "20367",
+            "20369"
+          ]
+        },
+        {
+          "stop_id": "242545",
+          "stop_name": "Altamare",
+          "shape_ids": [
+            "20347",
+            "20349",
+            "20374",
+            "26848",
+            "27136"
+          ]
+        },
+        {
+          "stop_id": "242087",
+          "stop_name": "Aguas de Cartagena",
+          "shape_ids": [
+            "20343",
+            "20355",
+            "20368",
+            "20370"
+          ]
+        },
+        {
+          "stop_id": "242153",
+          "stop_name": "Olímpica Caracoles",
+          "shape_ids": [
+            "20341",
+            "20343",
+            "20346",
+            "20368"
+          ]
+        },
+        {
+          "stop_id": "242154",
+          "stop_name": "Ipanema",
+          "shape_ids": [
+            "20348",
+            "20350",
+            "20373",
+            "27137"
+          ]
+        },
+        {
+          "stop_id": "242186",
+          "stop_name": "Quintas del Manantial",
+          "shape_ids": [
+            "20351",
+            "20372",
+            "20378",
+            "26848"
+          ]
+        },
+        {
+          "stop_id": "242172",
+          "stop_name": "Restaurante Chung Fa",
+          "shape_ids": [
+            "20338",
+            "20340",
+            "20377"
+          ]
+        },
+        {
+          "stop_id": "242175",
+          "stop_name": "Palmas de Salamanca",
+          "shape_ids": [
+            "20347",
+            "20349",
+            "27136"
+          ]
+        },
+        {
+          "stop_id": "242191",
+          "stop_name": "Supergiros Bruselas",
+          "shape_ids": [
+            "20356",
+            "20367",
+            "20376"
+          ]
+        },
+        {
+          "stop_id": "242272",
+          "stop_name": "Entrada Las Palmeras",
+          "shape_ids": [
+            "20348",
+            "20350",
+            "27137"
+          ]
+        },
+        {
+          "stop_id": "242325",
+          "stop_name": "Calamarí",
+          "shape_ids": [
+            "20352",
+            "20354",
+            "20376"
+          ]
+        },
+        {
+          "stop_id": "242440",
+          "stop_name": "Calle 14 65-34",
+          "shape_ids": [
+            "20355",
+            "20356",
+            "20377"
+          ]
+        },
+        {
+          "stop_id": "242639",
+          "stop_name": "SonoMarcas",
+          "shape_ids": [
+            "20338",
+            "20339",
+            "20340",
+            "20379",
+            "20419"
+          ]
+        },
+        {
+          "stop_id": "242100",
+          "stop_name": "Bodytech",
+          "shape_ids": [
+            "20346",
+            "20353",
+            "20354"
+          ]
+        },
+        {
+          "stop_id": "242124",
+          "stop_name": "Frigocarnes Mandela",
+          "shape_ids": [
+            "20352",
+            "20353"
+          ]
+        },
+        {
+          "stop_id": "242132",
+          "stop_name": "Iglesia Cristiana El Acta del Pacto",
+          "shape_ids": [
+            "20339",
+            "20357"
+          ]
+        },
+        {
+          "stop_id": "242195",
+          "stop_name": "Cancha Microfútbol El Campestre",
+          "shape_ids": [
+            "20342",
+            "20357"
+          ]
+        },
+        {
+          "stop_id": "242349",
+          "stop_name": "Cuatro Vientos A1",
+          "shape_ids": [
+            "20359",
+            "20365"
+          ]
+        },
+        {
+          "stop_id": "242351",
+          "stop_name": "El Cabrero",
+          "shape_ids": [
+            "20364",
+            "20415"
+          ]
+        },
+        {
+          "stop_id": "242387",
+          "stop_name": "Madre Bernarda B2",
+          "shape_ids": [
+            "20360",
+            "20364",
+            "20368"
+          ]
+        },
+        {
+          "stop_id": "242093",
+          "stop_name": "Centro B2",
+          "shape_ids": [
+            "20360",
+            "20368",
+            "20374",
+            "20377"
+          ]
+        },
+        {
+          "stop_id": "242106",
+          "stop_name": "CC. San Fernando",
+          "shape_ids": [
+            "20337",
+            "20372"
+          ]
+        },
+        {
+          "stop_id": "242110",
+          "stop_name": "Cervecería Águila",
+          "shape_ids": [
+            "20337",
+            "20372",
+            "20379",
+            "20419"
+          ]
+        },
+        {
+          "stop_id": "242123",
+          "stop_name": "Conjunto Residencial Tacarigua",
+          "shape_ids": [
+            "20370"
+          ]
+        },
+        {
+          "stop_id": "242147",
+          "stop_name": "Los Abetos",
+          "shape_ids": [
+            "20351",
+            "20371",
+            "26848"
+          ]
+        },
+        {
+          "stop_id": "242300",
+          "stop_name": "Madre Bernarda B1",
+          "shape_ids": [
+            "20359",
+            "20363",
+            "20367"
+          ]
+        },
+        {
+          "stop_id": "245179",
+          "stop_name": "Colegio Liceo Bolívar",
+          "shape_ids": [
+            "20674"
+          ]
+        },
+        {
+          "stop_id": "245180",
+          "stop_name": "Lubricantes y Filtros del Caribe",
+          "shape_ids": [
+            "20673"
+          ]
+        },
+        {
+          "stop_id": "245181",
+          "stop_name": "Surtimax",
+          "shape_ids": [
+            "20674"
+          ]
+        },
+        {
+          "stop_id": "245182",
+          "stop_name": "Antiguo Telecom - D1",
+          "shape_ids": [
+            "20673"
+          ]
+        }
+      ]
+    },
+    {
+      "target_distinct_stops_per_variant": 3,
+      "selected_count": 53,
+      "unmet": {},
+      "selection": [
+        {
+          "stop_id": "242330",
+          "stop_name": "Centro A1",
+          "shape_ids": [
+            "20361",
+            "20363",
+            "20369",
+            "20371",
+            "20378",
+            "20415"
+          ]
+        },
+        {
+          "stop_id": "242143",
+          "stop_name": "Los Ejecutivos A2",
+          "shape_ids": [
+            "20362",
+            "20366",
+            "20372",
+            "20379",
+            "20419"
+          ]
+        },
+        {
+          "stop_id": "242161",
+          "stop_name": "La Popa A2",
+          "shape_ids": [
+            "20362",
+            "20366",
+            "20374",
+            "20379",
+            "20419"
+          ]
+        },
+        {
+          "stop_id": "242245",
+          "stop_name": "Entrada Simón Bolívar",
+          "shape_ids": [
+            "20337",
+            "20340",
+            "20372",
+            "20379",
+            "20419"
+          ]
+        },
+        {
+          "stop_id": "242247",
+          "stop_name": "Chambacú A1",
+          "shape_ids": [
+            "20361",
+            "20363",
+            "20365",
+            "20371",
+            "20373"
+          ]
+        },
+        {
+          "stop_id": "242333",
+          "stop_name": "Chambacú A2",
+          "shape_ids": [
+            "20362",
+            "20364",
+            "20366",
+            "20372",
+            "20374"
+          ]
+        },
+        {
+          "stop_id": "242336",
+          "stop_name": "Clínica Blas de Lezo",
+          "shape_ids": [
+            "20341",
+            "20342",
+            "20346",
+            "20367",
+            "20369"
+          ]
+        },
+        {
+          "stop_id": "242545",
+          "stop_name": "Altamare",
+          "shape_ids": [
+            "20347",
+            "20349",
+            "20374",
+            "26848",
+            "27136"
+          ]
+        },
+        {
+          "stop_id": "242546",
+          "stop_name": "Auto Coreano",
+          "shape_ids": [
+            "20341",
+            "20342",
+            "20346",
+            "20367",
+            "20369"
+          ]
+        },
+        {
+          "stop_id": "242087",
+          "stop_name": "Aguas de Cartagena",
+          "shape_ids": [
+            "20343",
+            "20355",
+            "20368",
+            "20370"
+          ]
+        },
+        {
+          "stop_id": "242153",
+          "stop_name": "Olímpica Caracoles",
+          "shape_ids": [
+            "20341",
+            "20343",
+            "20346",
+            "20368"
+          ]
+        },
+        {
+          "stop_id": "242154",
+          "stop_name": "Ipanema",
+          "shape_ids": [
+            "20348",
+            "20350",
+            "20373",
+            "27137"
+          ]
+        },
+        {
+          "stop_id": "242219",
+          "stop_name": "Central de Abastos",
+          "shape_ids": [
+            "20347",
+            "20349",
+            "20373",
+            "27136"
+          ]
+        },
+        {
+          "stop_id": "242276",
+          "stop_name": "La Princesa",
+          "shape_ids": [
+            "20351",
+            "20371",
+            "20378",
+            "26848"
+          ]
+        },
+        {
+          "stop_id": "242405",
+          "stop_name": "Piko Riko",
+          "shape_ids": [
+            "20343",
+            "20355",
+            "20368",
+            "20370"
+          ]
+        },
+        {
+          "stop_id": "242426",
+          "stop_name": "Villa Rosita",
+          "shape_ids": [
+            "20347",
+            "20349",
+            "26848",
+            "27136"
+          ]
+        },
+        {
+          "stop_id": "242099",
+          "stop_name": "Bazurto A1",
+          "shape_ids": [
+            "20361",
+            "20367",
+            "20369",
+            "20376"
+          ]
+        },
+        {
+          "stop_id": "242172",
+          "stop_name": "Restaurante Chung Fa",
+          "shape_ids": [
+            "20338",
+            "20340",
+            "20377"
+          ]
+        },
+        {
+          "stop_id": "242200",
+          "stop_name": "Centro Comercial Santa Lucía",
+          "shape_ids": [
+            "20346",
+            "20352",
+            "20353",
+            "20378"
+          ]
+        },
+        {
+          "stop_id": "242272",
+          "stop_name": "Entrada Las Palmeras",
+          "shape_ids": [
+            "20348",
+            "20350",
+            "27137"
+          ]
+        },
+        {
+          "stop_id": "242325",
+          "stop_name": "Calamarí",
+          "shape_ids": [
+            "20352",
+            "20354",
+            "20376"
+          ]
+        },
+        {
+          "stop_id": "242388",
+          "stop_name": "Megaluminios",
+          "shape_ids": [
+            "20348",
+            "20350",
+            "20373",
+            "27137"
+          ]
+        },
+        {
+          "stop_id": "242440",
+          "stop_name": "Calle 14 65-34",
+          "shape_ids": [
+            "20355",
+            "20356",
+            "20377"
+          ]
+        },
+        {
+          "stop_id": "242480",
+          "stop_name": "Estadio de Softbol",
+          "shape_ids": [
+            "20352",
+            "20357",
+            "20376"
+          ]
+        },
+        {
+          "stop_id": "242639",
+          "stop_name": "SonoMarcas",
+          "shape_ids": [
+            "20338",
+            "20339",
+            "20340",
+            "20379",
+            "20419"
+          ]
+        },
+        {
+          "stop_id": "242090",
+          "stop_name": "Cancha Bambino",
+          "shape_ids": [
+            "20363",
+            "20415"
+          ]
+        },
+        {
+          "stop_id": "242093",
+          "stop_name": "Centro B2",
+          "shape_ids": [
+            "20360",
+            "20368",
+            "20374",
+            "20377"
+          ]
+        },
+        {
+          "stop_id": "242100",
+          "stop_name": "Bodytech",
+          "shape_ids": [
+            "20346",
+            "20353",
+            "20354"
+          ]
+        },
+        {
+          "stop_id": "242132",
+          "stop_name": "Iglesia Cristiana El Acta del Pacto",
+          "shape_ids": [
+            "20339",
+            "20357"
+          ]
+        },
+        {
+          "stop_id": "242141",
+          "stop_name": "Ferreterías y Materiales El Educador",
+          "shape_ids": [
+            "20339",
+            "20357"
+          ]
+        },
+        {
+          "stop_id": "242321",
+          "stop_name": "Biblioteca Distrital",
+          "shape_ids": [
+            "20353",
+            "20354"
+          ]
+        },
+        {
+          "stop_id": "242349",
+          "stop_name": "Cuatro Vientos A1",
+          "shape_ids": [
+            "20359",
+            "20365"
+          ]
+        },
+        {
+          "stop_id": "242351",
+          "stop_name": "El Cabrero",
+          "shape_ids": [
+            "20364",
+            "20415"
+          ]
+        },
+        {
+          "stop_id": "242387",
+          "stop_name": "Madre Bernarda B2",
+          "shape_ids": [
+            "20360",
+            "20364",
+            "20368"
+          ]
+        },
+        {
+          "stop_id": "242106",
+          "stop_name": "CC. San Fernando",
+          "shape_ids": [
+            "20337",
+            "20372"
+          ]
+        },
+        {
+          "stop_id": "242107",
+          "stop_name": "Cruz Roja",
+          "shape_ids": [
+            "20356",
+            "20369"
+          ]
+        },
+        {
+          "stop_id": "242108",
+          "stop_name": "Cementerio Jardines de Cartagena",
+          "shape_ids": [
+            "20338",
+            "20379",
+            "20419"
+          ]
+        },
+        {
+          "stop_id": "242110",
+          "stop_name": "Cervecería Águila",
+          "shape_ids": [
+            "20337",
+            "20372",
+            "20379",
+            "20419"
+          ]
+        },
+        {
+          "stop_id": "242112",
+          "stop_name": "Droguería Yeika",
+          "shape_ids": [
+            "20355",
+            "20356"
+          ]
+        },
+        {
+          "stop_id": "242123",
+          "stop_name": "Conjunto Residencial Tacarigua",
+          "shape_ids": [
+            "20370"
+          ]
+        },
+        {
+          "stop_id": "242147",
+          "stop_name": "Los Abetos",
+          "shape_ids": [
+            "20351",
+            "20371",
+            "26848"
+          ]
+        },
+        {
+          "stop_id": "242150",
+          "stop_name": "Iglesia Ternera",
+          "shape_ids": [
+            "20351",
+            "20371",
+            "26848"
+          ]
+        },
+        {
+          "stop_id": "242195",
+          "stop_name": "Cancha Microfútbol El Campestre",
+          "shape_ids": [
+            "20342",
+            "20357"
+          ]
+        },
+        {
+          "stop_id": "242232",
+          "stop_name": "España A1",
+          "shape_ids": [
+            "20361",
+            "20365",
+            "20371"
+          ]
+        },
+        {
+          "stop_id": "242300",
+          "stop_name": "Madre Bernarda B1",
+          "shape_ids": [
+            "20359",
+            "20363",
+            "20367"
+          ]
+        },
+        {
+          "stop_id": "242384",
+          "stop_name": "La Castellana A1",
+          "shape_ids": [
+            "20359",
+            "20378"
+          ]
+        },
+        {
+          "stop_id": "242464",
+          "stop_name": "Cuatro Vientos A2",
+          "shape_ids": [
+            "20360",
+            "20366"
+          ]
+        },
+        {
+          "stop_id": "245179",
+          "stop_name": "Colegio Liceo Bolívar",
+          "shape_ids": [
+            "20674"
+          ]
+        },
+        {
+          "stop_id": "245180",
+          "stop_name": "Lubricantes y Filtros del Caribe",
+          "shape_ids": [
+            "20673"
+          ]
+        },
+        {
+          "stop_id": "245181",
+          "stop_name": "Surtimax",
+          "shape_ids": [
+            "20674"
+          ]
+        },
+        {
+          "stop_id": "245182",
+          "stop_name": "Antiguo Telecom - D1",
+          "shape_ids": [
+            "20673"
+          ]
+        },
+        {
+          "stop_id": "245183",
+          "stop_name": "Baluarte del Caribe",
+          "shape_ids": [
+            "20674"
+          ]
+        },
+        {
+          "stop_id": "245185",
+          "stop_name": "Parque Lemaitre",
+          "shape_ids": [
+            "20673"
+          ]
+        }
+      ]
+    }
+  ]
+}
