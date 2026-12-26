@@ -1,0 +1,2 @@
+# Optional for offline VehiclePositions protobuf roundtrip, not the static build.
+gtfs-realtime-bindings==3.0.0

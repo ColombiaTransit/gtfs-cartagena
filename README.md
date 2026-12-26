@@ -56,6 +56,8 @@ The timetable of 2, 5 and 6 December 2026 was the same as that of November, so t
 
 [GTFS-RT research kickoff](docs/realtime-research-2026-12-26.md) — earlier forecast API evidence, current recheck and open questions. No realtime feed is running.
 
+[Vehicle identity, deduplication and offline GTFS-RT prototype](docs/realtime-vehicle-identity-2026-12-26.md) — bounded cross-stop observations, release joins and synthetic protobuf validation.
+
 ## Next steps
 
 - Find out if the detours of X103 and X104 still apply ([#33](https://github.com/ColombiaTransit/gtfs-cartagena/issues/33)).
