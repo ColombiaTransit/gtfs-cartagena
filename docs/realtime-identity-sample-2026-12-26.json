@@ -1,0 +1,195 @@
+{
+  "method": "Two bounded rounds of three public stop queries, at least five seconds between calls, 60 seconds between rounds; aggregate metrics only",
+  "date_colombia": "2026-12-26",
+  "rounds": [
+    {
+      "requests": [
+        {
+          "started_utc": "2026-12-26T21:04:10+00:00",
+          "kind": "from_point",
+          "stop_id": 242099,
+          "pattern_id": null,
+          "label": "Bazurto A1",
+          "path": "forecast/lines/fromPoint/242099/1343",
+          "http_status": 200,
+          "content_type": "application/json",
+          "body_bytes": 1537,
+          "result": "ok",
+          "finished_utc": "2026-12-26T21:04:16+00:00",
+          "elapsed_seconds": 6.05,
+          "records": 4
+        },
+        {
+          "started_utc": "2026-12-26T21:04:21+00:00",
+          "kind": "from_point",
+          "stop_id": 242247,
+          "pattern_id": null,
+          "label": "Chambacu A1",
+          "path": "forecast/lines/fromPoint/242247/1343",
+          "http_status": 200,
+          "content_type": "application/json",
+          "body_bytes": 1220,
+          "result": "ok",
+          "finished_utc": "2026-12-26T21:04:24+00:00",
+          "elapsed_seconds": 3.1,
+          "records": 3
+        },
+        {
+          "started_utc": "2026-12-26T21:04:29+00:00",
+          "kind": "from_point",
+          "stop_id": 242608,
+          "pattern_id": null,
+          "label": "La Castellana B1",
+          "path": "forecast/lines/fromPoint/242608/1343",
+          "http_status": 200,
+          "content_type": "application/json",
+          "body_bytes": 2,
+          "result": "ok",
+          "finished_utc": "2026-12-26T21:04:33+00:00",
+          "elapsed_seconds": 3.44,
+          "records": 0
+        }
+      ],
+      "metrics": {
+        "counts": {
+          "rows": 7,
+          "with_idVeiculo": 7,
+          "with_codVehicle": 7,
+          "requested_stop_matches": 7,
+          "release_stop_route_variant_matches": 7,
+          "in_region_coordinates": 7,
+          "nonnegative_integer_eta": 7
+        },
+        "distinct_internal_ids": 6,
+        "distinct_public_codes": 6,
+        "internal_ids_with_multiple_codes": 0,
+        "public_codes_with_multiple_ids": 0,
+        "vehicles_with_variant_conflict": 0,
+        "distinct_usable_vehicles": 6,
+        "vehicles_seen_at_multiple_stops": 1,
+        "cross_stop_position_distance_m": {
+          "n": 1,
+          "min": 20.1,
+          "median": 20.1,
+          "max": 20.1
+        },
+        "cross_stop_receipt_span_seconds": {
+          "n": 1,
+          "min": 8.0,
+          "median": 8.0,
+          "max": 8.0
+        },
+        "cross_stop_eta_difference_minutes": {
+          "n": 1,
+          "min": 10.0,
+          "median": 10.0,
+          "max": 10.0
+        },
+        "known_timestamp_fields_present": {}
+      }
+    },
+    {
+      "requests": [
+        {
+          "started_utc": "2026-12-26T21:05:33+00:00",
+          "kind": "from_point",
+          "stop_id": 242099,
+          "pattern_id": null,
+          "label": "Bazurto A1",
+          "path": "forecast/lines/fromPoint/242099/1343",
+          "http_status": 200,
+          "content_type": "application/json",
+          "body_bytes": 1538,
+          "result": "ok",
+          "finished_utc": "2026-12-26T21:05:36+00:00",
+          "elapsed_seconds": 3.41,
+          "records": 4
+        },
+        {
+          "started_utc": "2026-12-26T21:05:41+00:00",
+          "kind": "from_point",
+          "stop_id": 242247,
+          "pattern_id": null,
+          "label": "Chambacu A1",
+          "path": "forecast/lines/fromPoint/242247/1343",
+          "http_status": 200,
+          "content_type": "application/json",
+          "body_bytes": 1219,
+          "result": "ok",
+          "finished_utc": "2026-12-26T21:05:47+00:00",
+          "elapsed_seconds": 5.83,
+          "records": 3
+        },
+        {
+          "started_utc": "2026-12-26T21:05:52+00:00",
+          "kind": "from_point",
+          "stop_id": 242608,
+          "pattern_id": null,
+          "label": "La Castellana B1",
+          "path": "forecast/lines/fromPoint/242608/1343",
+          "http_status": 200,
+          "content_type": "application/json",
+          "body_bytes": 2,
+          "result": "ok",
+          "finished_utc": "2026-12-26T21:05:54+00:00",
+          "elapsed_seconds": 2.4,
+          "records": 0
+        }
+      ],
+      "metrics": {
+        "counts": {
+          "rows": 7,
+          "with_idVeiculo": 7,
+          "with_codVehicle": 7,
+          "requested_stop_matches": 7,
+          "release_stop_route_variant_matches": 7,
+          "in_region_coordinates": 7,
+          "nonnegative_integer_eta": 7
+        },
+        "distinct_internal_ids": 6,
+        "distinct_public_codes": 6,
+        "internal_ids_with_multiple_codes": 0,
+        "public_codes_with_multiple_ids": 0,
+        "vehicles_with_variant_conflict": 0,
+        "distinct_usable_vehicles": 6,
+        "vehicles_seen_at_multiple_stops": 1,
+        "cross_stop_position_distance_m": {
+          "n": 1,
+          "min": 137.1,
+          "median": 137.1,
+          "max": 137.1
+        },
+        "cross_stop_receipt_span_seconds": {
+          "n": 1,
+          "min": 11.0,
+          "median": 11.0,
+          "max": 11.0
+        },
+        "cross_stop_eta_difference_minutes": {
+          "n": 1,
+          "min": 8.0,
+          "median": 8.0,
+          "max": 8.0
+        },
+        "known_timestamp_fields_present": {}
+      }
+    }
+  ],
+  "between_rounds": {
+    "matching_ids": 6,
+    "matching_id_and_code": 6,
+    "matching_id_and_variant": 6,
+    "position_displacement_m": {
+      "n": 6,
+      "min": 0.0,
+      "median": 406.0,
+      "max": 525.5
+    },
+    "receipt_span_seconds": {
+      "n": 6,
+      "min": 80.0,
+      "median": 81.5,
+      "max": 83.0
+    }
+  }
+}
