@@ -92,3 +92,7 @@ There is no established official GTFS-RT protobuf URL. These are JSON endpoints 
 - Repeat command: `python scripts/probe_m2m_realtime.py --repeat --output build/m2m-realtime/repeat.json` (four calls, at least 60 seconds between the second and third call).
 
 Limitations: a Saturday midday sample from one research execution environment, six representative stops, not a fleet census or uptime guarantee. Weekday coverage, provider conditions, official feed discovery, release-level joins and trip matching remain open. No static GTFS generator or release changes.
+
+## Follow-up: published GTFS and trip matching
+
+See [offline trip-matching benchmark](realtime-trip-matching-2026-12-26.md). All 24 routes and 46 variants match the released feed; schedule-only identity is unsafe under delays. VehiclePositions may omit unresolved trip information; never assign an uncertain TripUpdate.
