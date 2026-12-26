@@ -18,7 +18,7 @@ forecast endpoints without changing the static identifiers.
 | `shape_id` | route variant `id_migracao`, e.g. `20337` | `patternId` |
 | `stop_id` | numeric stop id, e.g. `242283` (also `stop_code`) | `pointLocationId` |
 | `service_id` | `weekday`, `saturday`, `sunday` | |
-| `trip_id` | `<id_migracao>_<service_id>_<HHMM>` of the departure from the first stop (a minute that the API gives twice is one trip), e.g. `20337_weekday_0508` | `patternId` + nearest scheduled departure |
+| `trip_id` | `<id_migracao>_<service_id>_<HHMM>` of the departure from the first stop (a minute that the API gives twice is one trip), e.g. `20337_weekday_0508` | `patternId` + independently verified trip instance |
 | `parent_station` | `st_<name>`, e.g. `st_bazurto` (our own; the API has no station objects) | |
 
 A rebuild from a new snapshot keeps the same ids for the same lines, variants,
@@ -26,10 +26,7 @@ stops and departures, so realtime matching and links from other systems keep
 working. Vehicles (`idVeiculo`, `codVehicle`) are not in the static feed; they
 go into `VehiclePositions` / `TripUpdates.vehicle` later.
 
-To match a realtime prediction to a trip later: `patternId` gives the variant
-(`shape_id`), the service day gives the `service_id`, and the departure from
-the first stop closest to the vehicle's progress gives the `trip_id`. There is
-no `block_id` (the API does not say which vehicle runs which trips).
+The variant (`shape_id`) and service date narrow the candidate `trip_id`s, but nearest scheduled departure is not a reliable identity. An offline benchmark on the published release demonstrated wrong unique candidates under delays and ambiguity even with multiple stop forecasts. See [trip-matching research](realtime-trip-matching-2026-12-26.md). There is no `block_id` (the API does not say which vehicle runs which trips). Do not publish a TripUpdate until the trip instance is independently resolved.
 
 ## Files
 
