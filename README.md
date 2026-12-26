@@ -52,6 +52,10 @@ The timetable of 2, 5 and 6 December 2026 was the same as that of November, so t
 | [docs/stop-positions.md](docs/stop-positions.md) | Earlier work with open data and route maps |
 | [docs/onderzoek.md](docs/onderzoek.md) | Research notes, in Dutch |
 
+## Realtime research
+
+[GTFS-RT research kickoff](docs/realtime-research-2026-12-26.md) — earlier forecast API evidence, current recheck and open questions. No realtime feed is running.
+
 ## Next steps
 
 - Find out if the detours of X103 and X104 still apply ([#33](https://github.com/ColombiaTransit/gtfs-cartagena/issues/33)).

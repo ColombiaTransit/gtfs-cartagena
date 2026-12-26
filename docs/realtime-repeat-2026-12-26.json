@@ -1,0 +1,271 @@
+{
+  "method": "Direct anonymous GET; bounded; aggregate metrics only; no live identifiers or coordinates retained",
+  "source": "https://zn5.m2mcontrol.com.br/api/forecast/lines/load",
+  "date_colombia": "2026-12-26",
+  "pause_seconds": 5,
+  "samples": [
+    {
+      "started_utc": "2026-12-26T17:52:00+00:00",
+      "kind": "from_point",
+      "stop_id": 242099,
+      "pattern_id": null,
+      "label": "Bazurto A1 (T101, X103)",
+      "path": "forecast/lines/fromPoint/242099/1343",
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_bytes": 1167,
+      "result": "ok",
+      "finished_utc": "2026-12-26T17:52:04+00:00",
+      "elapsed_seconds": 3.38,
+      "records": 3,
+      "fields_present": {
+        "arrivalTime": 3,
+        "pointLocationId": 3,
+        "busServiceId": 3,
+        "patternId": 3,
+        "idVeiculo": 3,
+        "codVehicle": 3,
+        "latLng": 3,
+        "acessibilidade": 3,
+        "trajetos": 3
+      },
+      "arrival_types": {
+        "int": 3
+      },
+      "arrival_units_candidate": {
+        "numeric_non_epoch": 3
+      },
+      "non_epoch_numeric_arrival": {
+        "n": 3,
+        "min": 2.0,
+        "median": 7.0,
+        "max": 40.0
+      },
+      "epoch_arrival_relative_seconds": {
+        "n": 0
+      },
+      "counts": {
+        "stop_matches_requested": 3,
+        "stop_in_snapshot": 3,
+        "route_in_snapshot": 3,
+        "variant_in_snapshot": 3,
+        "variant_route_consistent": 3,
+        "coordinate_pairs": 3,
+        "coordinates_in_cartagena_region": 3
+      },
+      "distinct_vehicle_ids": 3,
+      "coordinate_distance_to_requested_stop_m": {
+        "n": 3,
+        "min": 647.7,
+        "median": 1777.8,
+        "max": 6080.9
+      }
+    },
+    {
+      "started_utc": "2026-12-26T17:52:09+00:00",
+      "kind": "from_point",
+      "stop_id": 242247,
+      "pattern_id": null,
+      "label": "Chambacu A1 (T101, T102, T103)",
+      "path": "forecast/lines/fromPoint/242247/1343",
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_bytes": 1600,
+      "result": "ok",
+      "finished_utc": "2026-12-26T17:52:13+00:00",
+      "elapsed_seconds": 4.12,
+      "records": 4,
+      "fields_present": {
+        "arrivalTime": 4,
+        "pointLocationId": 4,
+        "busServiceId": 4,
+        "patternId": 4,
+        "idVeiculo": 4,
+        "codVehicle": 4,
+        "latLng": 4,
+        "acessibilidade": 4,
+        "trajetos": 4
+      },
+      "arrival_types": {
+        "int": 4
+      },
+      "arrival_units_candidate": {
+        "numeric_non_epoch": 4
+      },
+      "non_epoch_numeric_arrival": {
+        "n": 4,
+        "min": 10.0,
+        "median": 10.5,
+        "max": 27.0
+      },
+      "epoch_arrival_relative_seconds": {
+        "n": 0
+      },
+      "counts": {
+        "stop_matches_requested": 4,
+        "stop_in_snapshot": 4,
+        "route_in_snapshot": 4,
+        "variant_in_snapshot": 4,
+        "variant_route_consistent": 4,
+        "coordinate_pairs": 4,
+        "coordinates_in_cartagena_region": 4
+      },
+      "distinct_vehicle_ids": 4,
+      "coordinate_distance_to_requested_stop_m": {
+        "n": 4,
+        "min": 2519.8,
+        "median": 2579.0,
+        "max": 7416.9
+      }
+    },
+    {
+      "started_utc": "2026-12-26T17:53:13+00:00",
+      "kind": "from_point",
+      "stop_id": 242099,
+      "pattern_id": null,
+      "label": "Bazurto A1 (T101, X103)",
+      "path": "forecast/lines/fromPoint/242099/1343",
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_bytes": 1168,
+      "result": "ok",
+      "finished_utc": "2026-12-26T17:53:15+00:00",
+      "elapsed_seconds": 2.33,
+      "records": 3,
+      "fields_present": {
+        "arrivalTime": 3,
+        "pointLocationId": 3,
+        "busServiceId": 3,
+        "patternId": 3,
+        "idVeiculo": 3,
+        "codVehicle": 3,
+        "latLng": 3,
+        "acessibilidade": 3,
+        "trajetos": 3
+      },
+      "arrival_types": {
+        "int": 3
+      },
+      "arrival_units_candidate": {
+        "numeric_non_epoch": 3
+      },
+      "non_epoch_numeric_arrival": {
+        "n": 3,
+        "min": 0.0,
+        "median": 6.0,
+        "max": 40.0
+      },
+      "epoch_arrival_relative_seconds": {
+        "n": 0
+      },
+      "counts": {
+        "stop_matches_requested": 3,
+        "stop_in_snapshot": 3,
+        "route_in_snapshot": 3,
+        "variant_in_snapshot": 3,
+        "variant_route_consistent": 3,
+        "coordinate_pairs": 3,
+        "coordinates_in_cartagena_region": 3
+      },
+      "distinct_vehicle_ids": 3,
+      "coordinate_distance_to_requested_stop_m": {
+        "n": 3,
+        "min": 368.4,
+        "median": 1557.5,
+        "max": 6095.1
+      },
+      "same_stop_previous_query_comparison": {
+        "matched_unambiguous_vehicle_variant_keys": 2,
+        "coordinate_displacement_m": {
+          "n": 2,
+          "min": 220.6,
+          "median": 257.4,
+          "max": 294.2
+        },
+        "arrival_numeric_delta": {
+          "n": 2,
+          "min": -2.0,
+          "median": -1.5,
+          "max": -1.0
+        },
+        "previous_kind": "from_point",
+        "elapsed_start_seconds": 73.0
+      }
+    },
+    {
+      "started_utc": "2026-12-26T17:53:20+00:00",
+      "kind": "from_point",
+      "stop_id": 242247,
+      "pattern_id": null,
+      "label": "Chambacu A1 (T101, T102, T103)",
+      "path": "forecast/lines/fromPoint/242247/1343",
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_bytes": 1601,
+      "result": "ok",
+      "finished_utc": "2026-12-26T17:53:23+00:00",
+      "elapsed_seconds": 2.54,
+      "records": 4,
+      "fields_present": {
+        "arrivalTime": 4,
+        "pointLocationId": 4,
+        "busServiceId": 4,
+        "patternId": 4,
+        "idVeiculo": 4,
+        "codVehicle": 4,
+        "latLng": 4,
+        "acessibilidade": 4,
+        "trajetos": 4
+      },
+      "arrival_types": {
+        "int": 4
+      },
+      "arrival_units_candidate": {
+        "numeric_non_epoch": 4
+      },
+      "non_epoch_numeric_arrival": {
+        "n": 4,
+        "min": 10.0,
+        "median": 10.5,
+        "max": 26.0
+      },
+      "epoch_arrival_relative_seconds": {
+        "n": 0
+      },
+      "counts": {
+        "stop_matches_requested": 4,
+        "stop_in_snapshot": 4,
+        "route_in_snapshot": 4,
+        "variant_in_snapshot": 4,
+        "variant_route_consistent": 4,
+        "coordinate_pairs": 4,
+        "coordinates_in_cartagena_region": 4
+      },
+      "distinct_vehicle_ids": 4,
+      "coordinate_distance_to_requested_stop_m": {
+        "n": 4,
+        "min": 2564.7,
+        "median": 2591.0,
+        "max": 7273.5
+      },
+      "same_stop_previous_query_comparison": {
+        "matched_unambiguous_vehicle_variant_keys": 4,
+        "coordinate_displacement_m": {
+          "n": 4,
+          "min": 21.4,
+          "median": 56.2,
+          "max": 240.8
+        },
+        "arrival_numeric_delta": {
+          "n": 4,
+          "min": -1.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "previous_kind": "from_point",
+        "elapsed_start_seconds": 71.0
+      }
+    }
+  ],
+  "mode": "repeat"
+}
