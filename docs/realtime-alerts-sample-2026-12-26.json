@@ -1,0 +1,99 @@
+[
+  {
+    "id": "tc-news-10234-centro",
+    "source_url": "https://transcaribe.gov.co/index.php/noticia/programe-sus-viajes-con-antelacion-este-domingo-transcaribe-activa-desvios-por-el-ironman-70-3/",
+    "published": "2026-11-28T12:04:21",
+    "routes": [
+      "T101",
+      "T103",
+      "X101",
+      "X102",
+      "X103",
+      "X104",
+      "X105",
+      "X106"
+    ],
+    "start": "2026-11-29T05:30:00",
+    "end": "2026-11-29T12:00:00",
+    "cause": "OTHER_CAUSE",
+    "effect": "DETOUR",
+    "header": "Desvíos por el Ironman",
+    "description": "No habrá servicio en Centro y Bodeguita durante el evento. T103 y X105 terminarán en Puerto Duro y no llegarán a Bocagrande."
+  },
+  {
+    "id": "tc-news-10234-crespo",
+    "source_url": "https://transcaribe.gov.co/index.php/noticia/programe-sus-viajes-con-antelacion-este-domingo-transcaribe-activa-desvios-por-el-ironman-70-3/",
+    "published": "2026-11-28T12:04:21",
+    "routes": [
+      "T102"
+    ],
+    "start": "2026-11-29T05:30:00",
+    "end": "2026-11-29T12:00:00",
+    "cause": "OTHER_CAUSE",
+    "effect": "DETOUR",
+    "header": "Desvío de T102",
+    "description": "La ruta evita el Centro Histórico y la avenida Santander en ambos sentidos. Habrá paradas alternativas en Lo Amador."
+  },
+  {
+    "id": "tc-news-10234-manga",
+    "source_url": "https://transcaribe.gov.co/index.php/noticia/programe-sus-viajes-con-antelacion-este-domingo-transcaribe-activa-desvios-por-el-ironman-70-3/",
+    "published": "2026-11-28T12:04:21",
+    "routes": [
+      "C001"
+    ],
+    "start": "2026-11-29T05:30:00",
+    "end": "2026-11-29T12:00:00",
+    "cause": "OTHER_CAUSE",
+    "effect": "DETOUR",
+    "header": "Desvío de C001",
+    "description": "No se atenderán Muelle de Los Pegasos ni Parque de La Marina. Se habilita una parada en el Centro de Convenciones."
+  },
+  {
+    "id": "tc-news-10215-crespo",
+    "source_url": "https://transcaribe.gov.co/index.php/noticia/durante-todo-el-jueves-transcaribe-activa-desvio-en-su-ruta-t102-portal-crespo/",
+    "published": "2026-11-10T10:25:56",
+    "routes": [
+      "T102"
+    ],
+    "start": "2026-11-12T00:00:00",
+    "end": "2026-11-13T00:00:00",
+    "cause": "OTHER_CAUSE",
+    "effect": "DETOUR",
+    "header": "Desvío por desfile",
+    "description": "Durante toda la jornada se omiten Centro, Chambacú y paradas del Centro Histórico y avenida Santander. Lo Amador es la última parada troncal hacia Crespo."
+  },
+  {
+    "id": "tc-news-10211-civico-sabado",
+    "source_url": "https://transcaribe.gov.co/index.php/noticia/estos-son-los-cambios-en-la-operacion-de-transcaribe-durante-las-fiestas-de-la-independencia/",
+    "published": "2026-11-09T15:54:52",
+    "routes": [
+      "A111",
+      "C017",
+      "C018"
+    ],
+    "start": "2026-11-11T00:00:00",
+    "end": "2026-11-13T00:00:00",
+    "cause": "OTHER_CAUSE",
+    "effect": "NO_SERVICE",
+    "header": "Rutas sin servicio en días cívicos",
+    "description": "Estas rutas no operan el 11 y 12 de noviembre. La extensión de X106 a la Gobernación tampoco opera; no se cancela toda X106."
+  },
+  {
+    "id": "tc-news-10211-civico-domingo",
+    "source_url": "https://transcaribe.gov.co/index.php/noticia/estos-son-los-cambios-en-la-operacion-de-transcaribe-durante-las-fiestas-de-la-independencia/",
+    "published": "2026-11-09T15:54:52",
+    "routes": [
+      "A111",
+      "C017",
+      "C018",
+      "A102",
+      "T100E"
+    ],
+    "start": "2026-11-13T00:00:00",
+    "end": "2026-11-14T00:00:00",
+    "cause": "OTHER_CAUSE",
+    "effect": "NO_SERVICE",
+    "header": "Rutas sin servicio el día cívico",
+    "description": "Estas rutas no operan el 13 de noviembre. La extensión de X106 a la Gobernación tampoco opera; no se cancela toda X106."
+  }
+]
